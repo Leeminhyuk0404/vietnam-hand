@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7fbf7">
+  <meta name="description" content="베트남 수화를 카메라로 연습하고 매일 조금씩 배우는 개인 학습 앱">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="VietSign">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css?v=1">
+  <title>VietSign · 매일 수화 한 걸음</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#learn" aria-label="VietSign 홈" data-go="learn">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span><strong>VietSign</strong><small>오늘도 손으로 연결해요</small></span>
+      </a>
+      <div class="top-actions">
+        <div class="pill streak-pill" title="연속 학습일"><span aria-hidden="true">🔥</span><strong id="topStreak">0</strong><small>일</small></div>
+        <div class="pill xp-pill" title="누적 경험치"><span aria-hidden="true">⚡</span><strong id="topXP">0</strong><small>XP</small></div>
+        <button id="installButton" class="install-button" hidden>앱 설치</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- LEARN HOME -->
+      <section class="screen active" id="learnScreen" data-screen="learn">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR DAILY SIGN PRACTICE</p>
+            <h1>안녕! 오늘도<br><span class="accent-text">한 걸음씩</span> 배워볼까?</h1>
+            <p class="subline">짧게 연습하고, 꾸준히 쌓아가요.</p>
+          </div>
+          <div class="mascot" aria-hidden="true"><span>✌️</span><i></i></div>
+        </div>
+
+        <section class="daily-card card">
+          <div class="daily-card-head">
+            <div><span class="section-kicker">DAILY GOAL</span><h2>오늘의 학습 목표</h2></div>
+            <div class="goal-badge"><span>⚡</span><strong id="dailyXPText">0 / 20 XP</strong></div>
+          </div>
+          <div class="progress-track"><span id="dailyProgressBar"></span></div>
+          <div class="daily-foot"><span id="dailyEncouragement">오늘의 목표까지 조금씩 도전해 봐요!</span><button class="text-link" data-go="profile">목표 설정</button></div>
+          <div class="week-strip" id="weekStrip" aria-label="최근 7일 학습 현황"></div>
+        </section>
+
+        <div class="section-heading"><div><p class="section-kicker">LEARNING PATH</p><h2>오늘의 수화 미션</h2></div><span class="small-tag">카메라 연습</span></div>
+        <section class="lesson-card card">
+          <div class="lesson-card-top">
+            <div class="lesson-icon" aria-hidden="true">👋</div>
+            <div class="lesson-meta"><span class="unit-label">UNIT 01 · MY SIGNS</span><h3>내가 등록한 수화 연습</h3><p>카메라로 동작을 보여주고 정답을 맞혀봐요.</p></div>
+            <div class="lesson-xp">+30 XP</div>
+          </div>
+          <div class="gesture-preview" id="homeGesturePreview">
+            <div class="gesture-chip"><span class="gesture-dot dot-one"></span><span id="homeName0">동작 1</span><button class="star-button" data-favorite-index="0" aria-label="동작 1 즐겨찾기">☆</button></div>
+            <div class="gesture-chip"><span class="gesture-dot dot-two"></span><span id="homeName1">동작 2</span><button class="star-button" data-favorite-index="1" aria-label="동작 2 즐겨찾기">☆</button></div>
+          </div>
+          <div class="lesson-card-bottom"><span id="lessonAvailability" class="lesson-status">먼저 동작을 등록하고 모델을 학습해 주세요.</span><button id="startLesson" class="primary-button">연습 준비하기 <span>→</span></button></div>
+        </section>
+
+        <div class="section-heading compact-heading"><div><p class="section-kicker">KEEP GOING</p><h2>나의 학습 현황</h2></div><button class="text-link" data-go="profile">전체 보기</button></div>
+        <div class="stat-grid">
+          <article class="stat-card card"><span class="stat-icon">🏆</span><strong id="homeLevel">Lv. 1</strong><small>현재 레벨</small></article>
+          <article class="stat-card card"><span class="stat-icon">📚</span><strong id="homeLessons">0회</strong><small>완료한 연습</small></article>
+          <article class="stat-card card"><span class="stat-icon">⭐</span><strong id="homeFavorites">0개</strong><small>즐겨찾기</small></article>
+        </div>
+        <p class="home-tip"><span>💡</span> 매일 5분만 투자해도 나만의 수화 학습 기록이 쌓여요.</p>
+      </section>
+
+      <!-- CAMERA / TRAINING -->
+      <section class="screen" id="cameraScreen" data-screen="camera" hidden>
+        <div class="page-heading"><p class="section-kicker">CAMERA STUDIO</p><h1>수화 연습실</h1><p>동작을 등록하고, 나만의 인식 모델을 만들어 보세요.</p></div>
+        <div class="camera-card card">
+          <div class="camera-toolbar"><div class="live-label"><span class="live-dot"></span><span>LIVE CAMERA</span></div><div class="camera-actions"><button id="start" class="small-button">카메라 켜기</button><button id="stop" class="small-button ghost-button" disabled>끄기</button></div></div>
+          <div class="view">
+            <video id="video" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+            <div class="camera-placeholder" id="cue">카메라를 켜 주세요</div>
+            <div id="cameraPrediction" class="camera-prediction" hidden></div>
+          </div>
+          <p id="trackingInfo" class="tracking-info">분석 FPS — · 한 손 추적 대기</p>
+          <div id="lessonPrompt" class="lesson-prompt" hidden>
+            <div class="prompt-top"><span class="section-kicker">SIGN CHALLENGE</span><span id="lessonQuestionCount">문제 1 / 5</span></div>
+            <strong id="lessonTarget">이 수화를 보여 주세요</strong>
+            <p id="lessonFeedback">손을 화면 중앙에 두고 동작을 보여 주세요.</p>
+            <div class="hearts" id="lessonHearts" aria-label="남은 기회">❤️ ❤️ ❤️</div>
+            <button id="quitLesson" class="text-link">연습 종료</button>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="카메라 기능">
+          <button id="collectTab" class="tab active" role="tab" aria-selected="true" aria-controls="collectPanel">동작 등록</button>
+          <button id="predictTab" class="tab" role="tab" aria-selected="false" aria-controls="predictPanel">실시간 인식</button>
+        </div>
+        <section id="collectPanel" class="tool-panel card" role="tabpanel" aria-labelledby="collectTab">
+          <div class="panel-heading"><div><p class="section-kicker">BUILD YOUR MODEL</p><h2>나의 수화 등록하기</h2></div><span class="small-tag">최대 2개 동작</span></div>
+          <p class="helper-copy">두 동작의 이름을 입력하고, 카메라를 켠 뒤 각 동작을 여러 번 기록해 주세요. 베트남어 단어를 이름으로 사용하면 좋아요.</p>
+          <div class="class-grid">
+            <div class="class-card"><label for="name0">동작 1 이름</label><input id="name0" maxlength="24" value="xin chào" autocomplete="off"><div class="sample-count"><strong id="count0">0</strong><span> / <b id="goal0">10</b>회</span></div><button id="record0" class="outline-button" disabled>＋ 1회 기록</button></div>
+            <div class="class-card"><label for="name1">동작 2 이름</label><input id="name1" maxlength="24" value="cảm ơn" autocomplete="off"><div class="sample-count"><strong id="count1">0</strong><span> / <b id="goal1">10</b>회</span></div><button id="record1" class="outline-button" disabled>＋ 1회 기록</button></div>
+          </div>
+          <div class="goal-row"><label for="target">동작별 학습 데이터 목표</label><input id="target" type="number" min="1" max="100" step="1" value="10" inputmode="numeric"><span>회씩</span><div class="presets"><button id="goal5" class="tiny-button">5</button><button id="goal10" class="tiny-button">10</button><button id="goal20" class="tiny-button">20</button></div></div>
+          <div class="train-box"><div><strong>모델 학습</strong><p id="trainHelp">각 동작을 목표 횟수 이상 모으면 학습할 수 있어요.</p></div><button id="train" class="primary-button" disabled>모델 학습하기</button></div>
+          <progress id="progress" max="60" value="0" aria-label="모델 학습 진행률"></progress>
+          <p id="training" class="status-copy">학습 데이터 대기 중</p>
+          <p id="trainedCounts" class="muted-copy">아직 학습한 모델이 없습니다.</p>
+          <details class="info-details"><summary>동작을 기록할 때 알아둘 점</summary><p>기록 버튼을 누르면 3초 준비 후 1.5초 동안 손동작을 관찰합니다. 움직이는 표현은 이 시간 안에 한 번 수행하고, 정지 표현은 손 모양을 유지하세요. 같은 손과 비슷한 거리에서 연습하면 더 안정적입니다. 데이터는 이 기기의 브라우저 저장 공간에 보관됩니다.</p></details>
+          <button id="reset" class="danger-link" disabled>학습 데이터와 모델 초기화</button>
+        </section>
+
+        <section id="predictPanel" class="tool-panel card" role="tabpanel" aria-labelledby="predictTab" hidden>
+          <div class="panel-heading"><div><p class="section-kicker">RECOGNITION</p><h2>실시간 수화 인식</h2></div><span class="small-tag">안정화 필터 ON</span></div>
+          <p class="helper-copy">한 손을 화면에 보여 주세요. 짧은 순간의 결과가 아니라 여러 번 연속으로 일치한 결과만 확정해요.</p>
+          <button id="predict" class="primary-button full-button" disabled>실시간 인식 시작</button>
+          <div class="prediction-result"><span class="result-label">인식 결과</span><strong id="prediction">모델 학습 후 동작을 보여 주세요.</strong><button id="lookupPrediction" class="text-link" type="button" disabled>사전에서 보기 ↗</button><button id="favoritePrediction" class="text-link" type="button" disabled>☆ 즐겨찾기</button></div>
+          <div class="prob"><label><span id="label0">xin chào</span><output id="p0">—</output></label><meter id="m0" min="0" max="1" value="0"></meter></div>
+          <div class="prob"><label><span id="label1">cảm ơn</span><output id="p1">—</output></label><meter id="m1" min="0" max="1" value="0"></meter></div>
+          <p id="modelInfo" class="muted-copy">아직 학습한 모델이 없습니다.</p>
+          <p class="small-note">현재 모델은 직접 등록한 두 동작을 구분합니다. 모든 베트남 수화를 자동 번역하는 기능은 아니며, 확률은 두 등록 동작 사이의 상대 점수입니다.</p>
+        </section>
+      </section>
+
+      <!-- DICTIONARY -->
+      <section class="screen" id="dictionaryScreen" data-screen="dictionary" hidden>
+        <div class="page-heading"><p class="section-kicker">SIGN DICTIONARY</p><h1>수화 사전</h1><p>궁금한 베트남어 단어를 찾아보고 표현을 익혀요.</p></div>
+        <form id="dictionaryForm" class="dictionary-search card"><span aria-hidden="true">⌕</span><input id="dictionaryQuery" type="search" maxlength="100" placeholder="예: xin chào, cảm ơn" autocomplete="off"><button type="submit">검색</button></form>
+        <div class="dictionary-toolbar"><strong>베트남 수화 사전</strong><a id="dictionaryExternal" href="https://www.tudienngonngukyhieu.com/" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a></div>
+        <div class="embedded-site card"><iframe id="dictionaryFrame" src="https://www.tudienngonngukyhieu.com/" title="베트남 수화 사전" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p class="small-note">사전의 원문과 동영상은 외부 사이트에서 불러옵니다. 사이트가 iframe 표시를 제한하면 새 탭으로 열어 주세요. 지역에 따라 수화 표현이 다를 수 있어요.</p>
+        <section class="card mini-list-card"><div class="list-heading"><h2>최근 검색어</h2><span class="small-tag">이 기기에 저장</span></div><div id="searchHistory" class="chip-list"><span class="muted-copy">아직 검색 기록이 없습니다.</span></div></section>
+      </section>
+
+      <!-- PROFILE / PROGRESS -->
+      <section class="screen" id="profileScreen" data-screen="profile" hidden>
+        <div class="page-heading"><p class="section-kicker">MY JOURNEY</p><h1>나의 학습 리포트</h1><p>꾸준히 쌓아온 연습을 확인해 봐요.</p></div>
+        <section class="profile-hero card"><div class="profile-avatar">🌱</div><div><span class="section-kicker">SIGN LEARNER</span><h2 id="profileLevel">레벨 1 · 새싹</h2><p id="profileXP">총 0 XP를 모았어요.</p></div></section>
+        <section class="card level-card"><div class="level-row"><strong>다음 레벨까지</strong><span id="levelProgressText">0 / 100 XP</span></div><div class="progress-track"><span id="levelProgressBar"></span></div></section>
+        <div class="profile-stats">
+          <article class="stat-card card"><span class="stat-icon">🔥</span><strong id="profileStreak">0일</strong><small>연속 학습일</small></article>
+          <article class="stat-card card"><span class="stat-icon">🏅</span><strong id="profileBestStreak">0일</strong><small>최고 기록</small></article>
+          <article class="stat-card card"><span class="stat-icon">🎯</span><strong id="profileLessons">0회</strong><small>완료한 연습</small></article>
+        </div>
+        <section class="card settings-card"><div class="list-heading"><div><p class="section-kicker">YOUR ROUTINE</p><h2>하루 목표 설정</h2></div></div><p class="muted-copy">목표를 달성하면 그날의 연속 학습이 기록돼요.</p><div class="goal-options"><button data-daily-goal="10">10 XP</button><button data-daily-goal="20" class="selected">20 XP</button><button data-daily-goal="30">30 XP</button><button data-daily-goal="40">40 XP</button></div></section>
+        <section class="card mini-list-card"><div class="list-heading"><h2>즐겨찾기 수화</h2><span class="small-tag" id="favoriteCount">0개</span></div><div id="favoriteList" class="saved-list"><p class="muted-copy">아직 즐겨찾기한 수화가 없어요.</p></div></section>
+        <section class="card mini-list-card"><div class="list-heading"><h2>최근 인식 기록</h2><button id="clearHistory" class="text-link">기록 지우기</button></div><div id="recognitionHistory" class="saved-list"><p class="muted-copy">아직 인식 기록이 없어요.</p></div></section>
+        <div class="install-help card"><div class="install-help-icon">📲</div><div><strong>휴대폰 앱처럼 사용하기</strong><p>브라우저 메뉴에서 '홈 화면에 추가' 또는 '앱 설치'를 선택하면 아이콘으로 실행할 수 있어요.</p></div></div>
+        <p class="privacy-note">카메라 영상은 기기에서만 처리하며 업로드하지 않습니다. 학습 기록과 즐겨찾기는 이 기기의 브라우저 저장 공간에 보관됩니다.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="주요 메뉴">
+      <button class="nav-item active" data-go="learn" aria-current="page"><span>⌂</span><small>학습</small></button>
+      <button class="nav-item" data-go="camera"><span>◎</span><small>연습실</small></button>
+      <button class="nav-item" data-go="dictionary"><span>▤</span><small>사전</small></button>
+      <button class="nav-item" data-go="profile"><span>♙</span><small>내 정보</small></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="lessonComplete" class="modal-backdrop" hidden>
+    <div class="complete-modal card" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+      <div class="complete-emoji">🎉</div><p class="section-kicker">LESSON COMPLETE</p><h2 id="completeTitle">오늘의 연습 완료!</h2><p id="completeSummary">멋져요! 한 걸음 더 성장했어요.</p><div class="earned-xp">⚡ <strong id="earnedXP">+0 XP</strong></div><button id="completeClose" class="primary-button full-button">계속하기</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js?v=1"></script>
+</body>
+</html>
